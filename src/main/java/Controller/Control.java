@@ -1,0 +1,73 @@
+package Controller;
+
+import java.io.IOException;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.Cookie;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+/**
+ * Servlet implementation class Control
+ */
+@WebServlet("/")
+public class Control extends HttpServlet {
+	private static final long serialVersionUID = 1L;
+       
+    /**
+     * @see HttpServlet#HttpServlet()
+     */
+    public Control() {
+        super();
+        // TODO Auto-generated constructor stub
+    }
+
+	/**
+	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
+	 */
+	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		String view = null;
+		String uri = request.getRequestURI();
+		String conPath = request.getContextPath();
+		String com = uri.substring(conPath.length());
+		
+		if (com.equals("/") || com.equals("/view")) {
+			view = "view.jsp";
+		} else if (com.equals("/login")) {
+			String id = request.getParameter("id");
+		    String pw = request.getParameter("pw");
+
+		    if (id.equals("admin") && pw.equals("1234")) {
+		        Cookie cookie = new Cookie("userId", id);
+		        cookie.setMaxAge(-1);         // 웹 브라우저가 닫힐 때 쿠키 만료됨
+		        response.addCookie(cookie);
+		        request.setAttribute("userId", id);
+		        view = "login.jsp";   // 로그인 메인 화면으로 돌아감
+		    } else { 
+		    	view = "wrong.jsp";
+		    }
+		} else if (com.equals("/logout")) {
+			Cookie cookie = new Cookie("userId", null);
+		    cookie.setMaxAge(0);           
+		    response.addCookie(cookie);
+		        
+		    view = "redirect:view";
+		}
+		
+		if (view.startsWith("redirect:")) {
+			response.sendRedirect(view.substring(9));
+		} else {
+			request.getRequestDispatcher(view).forward(request, response);
+		}
+	}
+
+	/**
+	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
+	 */
+	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		// TODO Auto-generated method stub
+		doGet(request, response);
+	}
+
+}
