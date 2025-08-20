@@ -7,7 +7,7 @@
 <title>Insert title here</title>
 </head>
 <body>
-	<form action="view">
+	<form action="logout">
             ${userId }님 로그인
             <input type="submit" value="로그아웃"> 
     </form>

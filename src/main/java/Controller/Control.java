@@ -33,7 +33,23 @@ public class Control extends HttpServlet {
 		String com = uri.substring(conPath.length());
 		
 		if (com.equals("/") || com.equals("/view")) {
-			view = "view.jsp";
+			String userId = null;
+
+		    Cookie[] cookies = request.getCookies();           
+		    if (cookies != null) {
+		        for(Cookie cookie : cookies) {           
+		            if (cookie.getName().equals("userId")) { // userId 쿠키의 값을
+		                userId = cookie.getValue();          // 변수 userId에 넣음
+		                break;
+		            }
+		        }
+		    }
+		    
+		    if (userId != null) {
+		    	view = "login.jsp";
+		    } else {
+		    	view = "view.jsp";
+		    }
 		} else if (com.equals("/login")) {
 			String id = request.getParameter("id");
 		    String pw = request.getParameter("pw");
